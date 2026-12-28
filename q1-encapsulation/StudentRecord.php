@@ -1,5 +1,5 @@
 <?php
-// Name: Nana Kojo SIka Adu, Student ID: 22443617, Question 1
+// Name: Nana Kojo Sika Adu, Student ID: 22443617, Question 1
 declare(strict_types=1);
 
 class StudentRecord
