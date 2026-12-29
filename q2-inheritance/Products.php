@@ -38,13 +38,7 @@ class FoodItem extends Product
     {
         parent::__construct($name, $price, $sku);
     }
-
-        public function getSku(): string
-    {
-        return 'FOOD';
-    }
-
-    public function isExpired(string $today): bool
+   public function isExpired(string $today): bool
     {
         return $this->expiryDate < $today;
     }
