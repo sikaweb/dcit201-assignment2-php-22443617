@@ -75,5 +75,36 @@ Phone number must be 10 digits starting with 0.
 
 **Answer:** checkout() accepts any object that implements PaymentMethod. It calls getName() and getFee(), and each object runs its own version, so the results differ although checkout() never changes. To support a gift voucher, I would add a new class that implements PaymentMethod and create an object of it. I would not need to change checkout(), the interface or the other classes.
 
+## Question 4: Abstraction
+
+**How to run:** `cd q4-abstraction` then `php index.php`
+
+**Output:**
+```
+ID,Name,Score
+10000001,Ama Mensah,18
+10000002,Kofi Boateng,15
+10000003,Efua Owusu,19
+Records: 3. Generated on 2026-12-29
+
+Saved to output/lab-scores.csv
+
+# Lab Scores
+
+| ID | Name | Score |
+| --- | --- | --- |
+| 10000001 | Ama Mensah | 18 |
+| 10000002 | Kofi Boateng | 15 |
+| 10000003 | Efua Owusu | 19 |
+
+Records: 3. Generated on 2026-12-29
+
+Saved to output/lab-scores.md
+
+Cannot instantiate abstract class ReportExporter
+```
+
+**Answer:** export() is final because the order (header, rows, footer) must be the same for every report. formatHeader() and formatRow() are abstract because each format writes them differently, so each subclass must supply its own. The interface Exportable says what an exporter must be able to do. The abstract class ReportExporter holds the shared data and steps. The trait Timestampable is reusable code for adding the date, which any class can use.
+
 ## Use of AI
 I used Claude to guide me through setup and Git, and help me through the processes involved in the work.
